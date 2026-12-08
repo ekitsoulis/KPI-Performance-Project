@@ -76,11 +76,11 @@ I joined the call and connection records using the agent identifier and reportin
 
 The resulting dataset contains the operational and sales metrics alongside the corresponding agent and team information required for the report.
 
-![Dataset architecture and SQL data integration](images/dataset-overview.webp)
+![Dataset architecture and SQL data integration](images/dataset-overview.webp.png)
 
 ## Key technical challenge: historical team attribution
 
-![Historical team attribution using effective-date logic](images/historical-team-attribution.webp)
+![Historical team attribution using effective-date logic](images/historical-team-attribution.webp.png)
 
 One of the technical challenges was determining which team an agent belonged to at the time of each recorded activity. Since agents may move between teams over time, using their current team assignment for historical records could lead to misleading performance comparisons.
 
@@ -143,7 +143,7 @@ The first page outlines the purpose of the report, its ownership, the business o
 
 This page provides an overview of contact centre performance over time. By examining monthly connections, service level, call volumes, abandonment and call-handling metrics, managers can assess whether targets are being met and identify periods that require further investigation.
 
-![Illustrative contact centre performance dashboard](images/dashboard-preview.webp)
+![Illustrative contact centre performance dashboard](images/dashboard-preview.webp.png)
 
 *Illustrative presentation of the Power BI reporting solution.*
 
@@ -185,7 +185,7 @@ Having the relevant data and KPIs available in one report can reduce reliance on
 
 Since this is a simulated case study, I have not established whether the report improves productivity, sales, service quality or reporting time in practice. The project demonstrates how operational data can be used to develop a reporting solution that supports business decision-making and could be adapted to a real contact centre.
 
-![Expected business benefits of the reporting solution](images/project-outcome.webp)
+![Expected business benefits of the reporting solution](images/project-outcome.webp.png)
 
 *Anticipated business benefits within the simulated case study.*
 
