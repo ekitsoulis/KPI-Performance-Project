@@ -136,7 +136,7 @@ The report consists of five pages, each designed to address different reporting 
 
 The first page outlines the purpose of the report, its ownership, the business objectives and the definitions of the KPIs. It serves as a reference for those using the report, so that the metrics can be interpreted consistently.
 
-![Illustrative Summary and Glossary](screenshots/summary-glossary.webp.png)
+![Illustrative Summary and Glossary](screenshots/summary-glossary.webp)
 
 *Illustrative presentation of the Power BI reporting solution.*
 
@@ -153,7 +153,7 @@ This page provides an overview of contact centre performance over time. By exami
 
 Using the agent selector and time filters, managers can assess an individual agent’s monthly connections, conversion rate, service performance and call-handling metrics. This can help identify areas where additional coaching may be beneficial, as well as recognise strong performance.
 
-*Illustrative presentation of the Power BI reporting solution.*
+![Illustrative agent operations performance dashboard](screenshots/agent-performance.webp)
 
 *Illustrative presentation of the Power BI reporting solution.*
 
@@ -161,7 +161,7 @@ Using the agent selector and time filters, managers can assess an individual age
 
 Team leaders can select a team and compare the performance of its agents in terms of sales, call activity and operational metrics. Whilst team averages provide an overview of performance, examining individual results allows managers to identify differences that may otherwise go unnoticed.
 
-![Illustrative team operations performance dashboard](screenshots/team-performance.webp.png)
+![Illustrative team operations performance dashboard](screenshots/team-performance.webp)
 
 *Illustrative presentation of the Power BI reporting solution.*
 
@@ -169,7 +169,7 @@ Team leaders can select a team and compare the performance of its agents in term
 
 This page allows senior managers to compare teams in terms of connections, conversion rate, average handling time and service level, identify differences in performance and determine where further investigation should be prioritised.
 
-![Illustrative cross team performance dashboard](screenshots/cross=team.webp.png)
+![Illustrative cross team performance dashboard](screenshots/cross=team.webp)
 
 *Illustrative presentation of the Power BI reporting solution.*
 
