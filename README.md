@@ -132,6 +132,12 @@ For the visual design, I chose navy and ivory as the primary colours, with muted
 
 The report consists of five pages, each designed to address different reporting and analytical needs.
 
+### DAX & Analytical Calculations
+
+The Power BI semantic model incorporates 31 explicit DAX measures supporting operational performance monitoring, connection rate analysis, call handling efficiency, KPI target evaluation and dynamic conditional formatting.
+
+The complete [DAX Measures Documentation](dax/DAX_Measures.md) provides the original measure definitions, business purposes, calculation logic and implementation considerations.
+
 ### 1. Summary & Glossary
 
 The first page outlines the purpose of the report, its ownership, the business objectives and the definitions of the KPIs. It serves as a reference for those using the report, so that the metrics can be interpreted consistently.
