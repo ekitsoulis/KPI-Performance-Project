@@ -189,10 +189,6 @@ Since this is a simulated case study, I have not established whether the report 
 - When comparing performance, differences in call exposure, workload and the selected reporting period should be taken into account. A deviation from a KPI target does not establish its cause.
 - Reviewing the report settings is not equivalent to executing and reconciling all DAX measures. A complete independent numerical validation and measurement of operational impact are outside the scope of this documented case study.
 
-## Repository and project materials
-
-The repository currently contains the documentation of the SQL and Power BI implementation. The SQL scripts and PBIX file could also be made available, provided that their publication is authorised and the data is suitable for public sharing.
-
 ## Skills demonstrated
 
 **Data engineering and preparation:** SQL, relational joins, effective-date logic, historical data attribution, data integration and Power Query.
