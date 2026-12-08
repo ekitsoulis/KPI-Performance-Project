@@ -2,7 +2,7 @@
 
 **A business intelligence project using SQL Server, Power BI and DAX to monitor contact centre operations, sales performance and service quality.**
 
-<!-- Insert your new project cover image here. Previous cover: https://github.com/user-attachments/assets/016af383-063c-42f7-ba6e-2c3c979f0587 -->
+![Energy Plus – Contact Centre KPI and Performance Analysis](images/project-cover.webp)
 
 ## Project overview
 
@@ -76,9 +76,11 @@ I joined the call and connection records using the agent identifier and reportin
 
 The resulting dataset contains the operational and sales metrics alongside the corresponding agent and team information required for the report.
 
-<!-- Insert your new database/data architecture illustration here. Previous illustration: https://github.com/user-attachments/assets/3842fb32-f493-4f00-a5ea-b26fcdb71ad3 -->
+![Dataset architecture and SQL data integration](images/dataset-overview.webp)
 
 ## Key technical challenge: historical team attribution
+
+![Historical team attribution using effective-date logic](images/historical-team-attribution.webp)
 
 One of the technical challenges was determining which team an agent belonged to at the time of each recorded activity. Since agents may move between teams over time, using their current team assignment for historical records could lead to misleading performance comparisons.
 
@@ -138,9 +140,12 @@ The first page outlines the purpose of the report, its ownership, the business o
 
 ### 2. Contact Centre Operations
 
+
 This page provides an overview of contact centre performance over time. By examining monthly connections, service level, call volumes, abandonment and call-handling metrics, managers can assess whether targets are being met and identify periods that require further investigation.
 
-<!-- Insert updated Contact Centre Operations screenshot. Previous screenshot: https://github.com/user-attachments/assets/2ece02bb-e77a-4c9d-bc5d-e882ef04cc1e -->
+![Illustrative contact centre performance dashboard](images/dashboard-preview.webp)
+
+*Illustrative presentation of the Power BI reporting solution.*
 
 ### 3. Agent Operations
 
@@ -180,7 +185,9 @@ Having the relevant data and KPIs available in one report can reduce reliance on
 
 Since this is a simulated case study, I have not established whether the report improves productivity, sales, service quality or reporting time in practice. The project demonstrates how operational data can be used to develop a reporting solution that supports business decision-making and could be adapted to a real contact centre.
 
-<!-- Optional: insert your new project outcome illustration. Previous illustration: https://github.com/user-attachments/assets/16fc1487-2112-4613-adb8-88374ab8acb6 -->
+![Expected business benefits of the reporting solution](images/project-outcome.webp)
+
+*Anticipated business benefits within the simulated case study.*
 
 ## Assumptions and limitations
 
