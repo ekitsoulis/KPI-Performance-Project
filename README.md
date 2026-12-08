@@ -175,7 +175,7 @@ Team leaders can select a team and compare the performance of its agents in term
 
 This page allows senior managers to compare teams in terms of connections, conversion rate, average handling time and service level, identify differences in performance and determine where further investigation should be prioritised.
 
-![Illustrative cross team performance dashboard](screenshots/cross=team.webp)
+![Illustrative cross team performance dashboard](screenshots/cross-team.webp)
 
 *Illustrative presentation of the Power BI reporting solution.*
 
