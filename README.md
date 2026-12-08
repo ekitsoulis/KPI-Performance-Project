@@ -1,123 +1,91 @@
-⚡ **Energy Plus Contact Centre KPI & Performance Project**
+# Energy Plus | Contact Centre KPI & Performance Analysis
 
-Project Overview
+**A business intelligence project using SQL Server, Power BI and DAX to monitor contact centre operations, sales performance and service quality.**
 
-This project simulates a real-world contact centre for Energy Plus, a fictional electricity provider.
+<!-- Insert your new project cover image here. Previous cover: https://github.com/user-attachments/assets/016af383-063c-42f7-ba6e-2c3c979f0587 -->
 
-The business relied on manual spreadsheets and inconsistent reporting, making it difficult for leadership to monitor operational performance, sales activity, service levels, and agent productivity.
+## Project overview
 
-To address this challenge, I designed and developed an interactive Power BI dashboard using SQL Server as the data source.
+Energy Plus is a fictional electricity provider with a contact centre. In this case study, managers rely on manually maintained spreadsheets and inconsistent reports to monitor sales activity, service levels and agent productivity.
 
-The solution provides a centralised view of contact centre performance, allowing managers to monitor KPIs, track sales and service metrics, identify performance trends, and make data-driven decisions.
+The objective of this project was to develop an interactive Power BI report, supported by SQL Server, which brings these metrics together and allows managers to assess performance at contact centre, team and individual agent level.
 
-<img width="1730" height="909" alt="Contact Centre KPI   Performance Project" src="https://github.com/user-attachments/assets/016af383-063c-42f7-ba6e-2c3c979f0587" />
+To develop the report, I integrated the operational data, accounted for changes in team assignments over time, calculated the relevant KPIs and designed report pages according to the information needs of each management level.
 
----------------------------------------------------------------------------------------------
+## Business problem
 
+Without a centralised report, it is difficult for managers to determine whether targets are being met and, when they are not, identify where further investigation is necessary. It also makes it more difficult to compare the performance of teams across different reporting periods.
 
-⚡ **Business Problem**
+Taking these limitations into account, I designed the report to address the following business questions:
 
-Energy Plus lacked a centralised reporting solution to monitor contact centre performance.
+| Management level | Business question |
+| --- | --- |
+| Contact centre | Are monthly sales and service targets being achieved? |
+| Team leader | How do agents within my team perform against their targets? |
+| Agent manager | Which aspects of an individual agent's performance require attention? |
+| Senior management | How does performance vary across teams, and where should further investigation focus? |
 
-This made it difficult to:
+## Business requirements and KPI targets
 
-- Monitor service level performance
-  
-- Track sales and conversion rates
-  
-- Identify high and low-performing agents
-  
-- Compare performance across teams
-  
-- Monitor performance trends over time
-  
-- Support operational decision-making
+The KPIs cover three aspects of contact centre performance: sales, service quality and operational efficiency. The business targets and benchmarks used in the report are as follows:
 
----------------------------------------------------------------------------------------------
+| KPI | Target | Scope |
+| --- | ---: | --- |
+| Connections | 1,800 per month | Contact centre |
+| Connections | 100 per month | Individual agent |
+| Connection conversion rate | 10% benchmark | Agent performance |
+| Service level | Above 75% | Service performance |
+| Average handling time (AHT) | Below 480 seconds | Operational efficiency |
 
-⚡ **Business Requirements & KPI Targets**
+The report also monitors calls offered, answered and abandoned, abandonment rate, average talk time, average hold time and after-call work.
 
-The dashboard was designed around key business performance targets:
+In the monthly trend charts, connection targets remain fixed, even when multiple months are selected. This allows managers to assess each month against the same target.
 
-- Monthly Connections Target: 1,800
+## Technical architecture
 
-- Service Level Target: 75%
+```mermaid
+flowchart LR
+    A[call_stats] --> D[SQL Server reporting query]
+    B[connection_stats] --> D
+    C[agent_info] --> D
+    D --> E[Power Query]
+    E --> F[Power BI semantic model]
+    F --> G[DAX measures]
+    G --> H[Interactive dashboards]
+```
 
-- Agent Connections Target: 100 per month
+| Technology | Role |
+| --- | --- |
+| SQL Server and SSMS | Store and integrate source tables; construct the reporting dataset |
+| SQL | Join call, connection and historical agent information |
+| Power Query | Connect to the reporting dataset and prepare it for analysis |
+| DAX | Calculate KPIs and drive conditional formatting |
+| Power BI | Build interactive management reports and performance visualisations |
 
-- Agent Conversion Rate Target: Above 10%
+## Data sources and preparation
 
-These targets allow managers to quickly identify whether the contact centre, teams, and individual agents are meeting expected performance levels.
+I used three source tables to construct the reporting dataset:
 
----------------------------------------------------------------------------------------------
+| Table | Contents |
+| --- | --- |
+| `call_stats` | Call volumes, handling durations, abandonment and service-level information |
+| `connection_stats` | Sales connections by agent and date |
+| `agent_info` | Agent identifiers, names, team assignments and the dates for which those assignments are effective |
 
-⚡ **Solution**
+I joined the call and connection records using the agent identifier and reporting date. I then joined the agent information, taking into account the dates for which each team assignment was valid.
 
-Using SQL and Power BI, I developed an end-to-end reporting solution that:
+The resulting dataset contains the operational and sales metrics alongside the corresponding agent and team information required for the report.
 
-- Integrates call, sales, and agent data
-  
-- Transforms raw data into a reporting-ready dataset
+<!-- Insert your new database/data architecture illustration here. Previous illustration: https://github.com/user-attachments/assets/3842fb32-f493-4f00-a5ea-b26fcdb71ad3 -->
 
-- Accurately tracks agents who move between teams using effective date logic
+## Key technical challenge: historical team attribution
 
-- Calculates key contact centre KPIs
+One of the technical challenges was determining which team an agent belonged to at the time of each recorded activity. Since agents may move between teams over time, using their current team assignment for historical records could lead to misleading performance comparisons.
 
-- Provides interactive dashboards for executives, managers, and team leaders
+To address this, I used a temporal join, taking into account the effective start and end dates of each team assignment. Whilst this approach follows the principle of historical attribution associated with Slowly Changing Dimensions Type 2 (SCD Type 2), it does not necessarily imply that the entire model implements a formal SCD Type 2 architecture.
 
-- Supports regular data refreshes from SQL Server
-
----------------------------------------------------------------------------------------------
-
-⚡ **Tech Stack**
-
-- SQL
-  
-- Microsoft SQL Server Management Studio (SSMS)
-  
-- Power BI
-  
-- DAX
-  
-- Power Query
-
----------------------------------------------------------------------------------------------
-
-⚡ **Database & Data Model**
-
-The project uses three main tables:
-- call_stats
-
-Contains call handling metrics such as calls offered, calls answered, abandoned calls, and service level performance.
-
-
-- connection_stats
-
-Contains sales and connection data used to measure sales performance and conversion rates.
-
-- agent_info
-
-Contains agent information, team assignments, and effective dates used to track movement between teams.
-
-
-
-The tables are combined using SQL to create a single reporting dataset that can be used by Power BI.
-
-<img width="1536" height="1024" alt="ChatGPT Image Jul 30, 2026, 09_10_39 PM" src="https://github.com/user-attachments/assets/3842fb32-f493-4f00-a5ea-b26fcdb71ad3" />
-
-
----------------------------------------------------------------------------------------------
-
-⚡ **Key Challenge & Solution**
-
-One of the key challenges was ensuring agent performance remained attributed to the correct team when agents moved between teams.
-
-To solve this, I used effective_start_date and effective_end_date within the SQL join logic.
-
-This ensures historical performance remains assigned to the team the agent belonged to at the time, providing more accurate team and agent reporting.
-
-```sql script
-SELECT 
+```sql
+SELECT
     C.date,
     C.offer,
     C.answered,
@@ -135,170 +103,100 @@ SELECT
     A.effective_start_date,
     A.effective_end_date
 FROM call_stats C
-INNER JOIN connection_stats S ON S.agent_id = C.agent_id  AND C.date = S.date
-INNER JOIN agent_info A ON A.agent_id = C.agent_id AND C.date >= A.effective_start_date AND C.date <= A.effective_end_date; 
+INNER JOIN connection_stats S
+    ON S.agent_id = C.agent_id
+    AND C.date = S.date
+INNER JOIN agent_info A
+    ON A.agent_id = C.agent_id
+    AND C.date >= A.effective_start_date
+    AND C.date <= A.effective_end_date;
 ```
 
----------------------------------------------------------------------------------------------
+The date-range condition ensures that each matching record is associated with the team to which the agent belonged at the time of the activity, rather than their most recent team assignment.
 
-⚡ **Power BI Dashboard**
+For this approach to produce reliable results, the validity periods of an agent’s team assignments must not overlap, and the call and connection records must have compatible granularity. Furthermore, since I used inner joins, records without a corresponding match are excluded. These are important considerations when validating the dataset.
 
-The Power BI solution contains six report pages:
+## KPI calculation and report design
 
-- Executive Summary
+I used DAX measures to calculate the KPIs within the selected filter context. Cards, gauges, trend charts, comparative charts and matrices allow managers to review the overall results and examine them in more detail.
 
-This page serves as a reference point for stakeholders, providing essential context and definitions for the dashboard. It includes key metadata such as the report creation date, last review date, business owner, and report owner. A brief summary explains the purpose and scope of the report, helping users quickly understand what it covers.
+To make deviations from the targets easier to identify, I used conditional formatting, including DAX measures with `SWITCH(TRUE())`. I also added fixed monthly reference lines so that performance can be assessed against consistent targets across reporting periods.
 
-Key Performance Indicators (KPIs) are also listed on this page, drawn directly from the project requirements, to give managers a clear understanding of the metrics being tracked. Additionally, a glossary has been included to define key terms and metrics, supporting consistent interpretation across all users.
-<img width="1303" height="726" alt="Summary" src="https://github.com/user-attachments/assets/8220e209-44a1-4de1-b399-8a77e366b9aa" />
+The year and month slicers are synchronised across the operational report pages, whilst the agent and team selectors allow managers to focus on specific agents or teams where appropriate.
 
-- Contact Centre Operations
+For the visual design, I chose navy and ivory as the primary colours, with muted teal and burnt terracotta to distinguish between performance states and data categories. The aim was to maintain a consistent design across the report and make deviations from the targets easy to identify.
 
-This page provides senior managers and executives with a high-level view of contact centre performance throughout the year, making it easy to assess whether key monthly targets are being achieved.
+## Power BI report pages
 
-The primary focus is the Connection KPI (target: 1,800 connections per month) and Service Level (target: 75%). Colour-coded KPIs provide instant insight, with green indicating targets have been met and red highlighting areas requiring attention.
+The report consists of five pages, each designed to address different reporting and analytical needs.
 
-**Executive Summary:** A single, high-level view of contact centre performance.
+### 1. Summary & Glossary
 
-**Instant KPI Monitoring:** Colour-coded indicators quickly show whether monthly targets have been met.
+The first page outlines the purpose of the report, its ownership, the business objectives and the definitions of the KPIs. It serves as a reference for those using the report, so that the metrics can be interpreted consistently.
 
-**Better Decision Making:** Clear performance insights support operational and strategic decisions.
+<!-- Insert updated Summary & Glossary screenshot. Previous screenshot: https://github.com/user-attachments/assets/8220e209-44a1-4de1-b399-8a77e366b9aa -->
 
-**Trend Analysis:** Track performance over time to identify trends, seasonal patterns, and potential issues early.
+### 2. Contact Centre Operations
 
-<img width="1418" height="800" alt="Contact Centre Operations" src="https://github.com/user-attachments/assets/2ece02bb-e77a-4c9d-bc5d-e882ef04cc1e" />
+This page provides an overview of contact centre performance over time. By examining monthly connections, service level, call volumes, abandonment and call-handling metrics, managers can assess whether targets are being met and identify periods that require further investigation.
 
+<!-- Insert updated Contact Centre Operations screenshot. Previous screenshot: https://github.com/user-attachments/assets/2ece02bb-e77a-4c9d-bc5d-e882ef04cc1e -->
 
-- Agent Operations
-  
-This page is designed for team managers, providing detailed visibility into individual agent performance throughout the year. It tracks key metrics, including whether agents are achieving their monthly target of 100 connections and maintaining a conversion rate above 10%.
+### 3. Agent Operations
 
-The dashboard helps managers recognise top performers, identify agents who need support, and deliver targeted coaching using detailed performance metrics.
+Using the agent selector and time filters, managers can assess an individual agent’s monthly connections, conversion rate, service performance and call-handling metrics. This can help identify areas where additional coaching may be beneficial, as well as recognise strong performance.
 
-**Performance Tracking:** Quickly identify which agents are meeting or missing their KPIs.
+<!-- Insert updated Agent Operations screenshot. Previous screenshot: https://github.com/user-attachments/assets/0507c550-8803-450b-90b1-035a95ac73ba -->
 
-**Targeted Coaching:** Pinpoint areas where individual agents need improvement.
+### 4. Team Operations
 
-**Recognition:** Easily identify high-performing agents for reward and recognition.
+Team leaders can select a team and compare the performance of its agents in terms of sales, call activity and operational metrics. Whilst team averages provide an overview of performance, examining individual results allows managers to identify differences that may otherwise go unnoticed.
 
-<img width="1417" height="797" alt="Agent Operations" src="https://github.com/user-attachments/assets/0507c550-8803-450b-90b1-035a95ac73ba" />
+<!-- Insert updated Team Operations screenshot. Previous screenshot: https://github.com/user-attachments/assets/904a10ae-610d-4304-9fc8-8854a25ccd12 -->
 
+### 5. Cross-Team Performance
 
-- Team Operations
+This page allows senior managers to compare teams in terms of connections, conversion rate, average handling time and service level, identify differences in performance and determine where further investigation should be prioritised.
 
-This page gives team leaders a complete view of team performance, allowing them to quickly identify top performers, monitor overall progress, and assess whether team targets are being met—all from a single dashboard.
+<!-- Insert updated Cross-Team Performance screenshot. Previous screenshot: https://github.com/user-attachments/assets/daecb984-e8fd-49a3-85cf-5475db19a28f -->
 
-**Team Overview:** View the entire team's performance in one place.
+## Analytical workflow and decision support
 
-**Target Tracking:** Monitor progress against team KPIs.
+The purpose of the report is not simply to present KPIs, but to help managers understand where further analysis is required before making a decision. The table below illustrates how different performance indicators could inform that process.
 
-**Performance Comparison:** Compare agents to identify gaps and coaching opportunities.
+| Performance signal | Follow-up analysis | Potential management action |
+| --- | --- | --- |
+| Monthly connections below target | Compare call volumes and conversion performance | Investigate sales opportunities, call allocation or coaching needs |
+| Service level below target | Examine call volumes, abandonment and handling time | Review staffing and workload distribution |
+| Low individual conversion rate | Compare call activity and conversion over several periods | Identify potential training or coaching opportunities |
+| Differences between teams | Compare performance within the same reporting period | Investigate operational practices and resource allocation |
+| High average handling time | Examine talk time, hold time and after-call work | Investigate process inefficiencies or training requirements |
 
-**Faster Decision Making:** Save time with a single, consolidated view of team performance.
+Whilst a deviation from a target can indicate that further analysis is needed, it is insufficient on its own to establish the cause. The examples above illustrate possible actions; they do not represent causes established by the simulated data or interventions that have been tested.
 
-<img width="1417" height="794" alt="Team Operations" src="https://github.com/user-attachments/assets/904a10ae-610d-4304-9fc8-8854a25ccd12" />
+## Expected business value
 
-- Cross-Team Performance
+Having the relevant data and KPIs available in one report can reduce reliance on separate spreadsheets and provide managers at different levels with a common reference. This allows for more consistent monitoring of KPIs, easier comparisons over time and a more focused investigation of performance gaps.
 
-This page provides senior managers with a comparison of team performance across the contact centre. It highlights key metrics such as connections, conversion rates, and service levels, making it easy to identify top-performing teams and ensure all teams are meeting performance expectations.
+Since this is a simulated case study, I have not established whether the report improves productivity, sales, service quality or reporting time in practice. The project demonstrates how operational data can be used to develop a reporting solution that supports business decision-making and could be adapted to a real contact centre.
 
-**Team Comparison:** View all teams side by side in one dashboard.
+<!-- Optional: insert your new project outcome illustration. Previous illustration: https://github.com/user-attachments/assets/16fc1487-2112-4613-adb8-88374ab8acb6 -->
 
-**Centre-Wide Visibility:** Monitor overall contact centre performance at a glance.
+## Assumptions and limitations
 
-**Performance Monitoring:** Ensure all teams are meeting key KPIs.
+- The business scenario is fictional, and the expected benefits have not been verified in an actual operating environment.
+- Accurate historical team attribution depends on the quality and completeness of the effective-date records and on compatible granularity across the source tables.
+- When comparing performance, differences in call exposure, workload and the selected reporting period should be taken into account. A deviation from a KPI target does not establish its cause.
+- Reviewing the report settings is not equivalent to executing and reconciling all DAX measures. A complete independent numerical validation and measurement of operational impact are outside the scope of this documented case study.
 
-**Better Decision Making:** Use insights to guide coaching, resource allocation, and process improvements.
+## Repository and project materials
 
-<img width="1411" height="783" alt="Cross-Team Performance" src="https://github.com/user-attachments/assets/daecb984-e8fd-49a3-85cf-5475db19a28f" />
+The repository currently contains the documentation of the SQL and Power BI implementation. The SQL scripts and PBIX file could also be made available, provided that their publication is authorised and the data is suitable for public sharing.
 
+## Skills demonstrated
 
-Each page is designed for a different level of analysis, allowing users to move from high-level business performance down to individual agent results.
+**Data engineering and preparation:** SQL, relational joins, effective-date logic, historical data attribution, data integration and Power Query.
 
----------------------------------------------------------------------------------------------
+**Business intelligence:** DAX, KPI reporting, semantic modelling, interactive report design, conditional formatting and performance visualisation.
 
-⚡ **Key Features**
-
-The dashboard includes:
-
-- KPI scorecards
-- Service Level tracking
-- Abandonment Rate monitoring
-- Sales and Conversion reporting
-- Agent performance analysis
-- Team performance comparisons
-- Interactive slicers and filters
-- Target-based KPI indicators
-
----------------------------------------------------------------------------------------------
-
-
-⚡ **How the Dashboard Supports Decisions**
-The dashboard helps managers quickly understand what is happening across the contact centre.
-
-Managers can now:
-- Identify teams falling below service level targets
-- Find agents with low conversion rates
-- Recognise high-performing agents and teams
-- Monitor sales and operational trends
-- Identify areas that may require coaching
-- Compare performance across teams
-- Track progress against business targets
-
----------------------------------------------------------------------------------------------
-
-
-⚡ **Business Impact & Benefits**
-
-The solution replaces manual spreadsheet reporting with a centralised and interactive Power BI dashboard.
-
-This solution allows the business to:
-
-- Monitor important KPIs in one place
-- Compare team and agent performance
-- Track service levels and sales performance
-- Identify performance trends over time
-- Identify areas requiring additional support or coaching
-- Support operational planning
-- Reduce reliance on manual reporting
-- Make faster, data-driven decisions
-
-<img width="1536" height="1024" alt="Project Outcome" src="https://github.com/user-attachments/assets/16fc1487-2112-4613-adb8-88374ab8acb6" />
-
----------------------------------------------------------------------------------------------
-
-⚡ **Files Included**
-
-📂 SQL Scripts
-- agent_create_table_script.sql
-- agent_insert_script.sql
-- agent_update_script.sql
-- call_stats_create_table_script.sql
-- call_stats_insert_script.sql
-- connection_create_table_script.sql
-- connection_insert_script.sql
-- energy_plus_powerbi_script.sql
-
-📂 Power BI
-- Energy Plus Contact Centre KPI Dashboard.pbix
-
-📂 Documentation
-- README.md
-
-
-⚡ **Skills Demonstrated**
-
-- SQL
-- Data Modelling
-- Data Transformation
-- ETL
-- Power BI
-- DAX
-- Power Query
-- KPI Reporting
-- Dashboard Design
-- Business Analysis
-- Data Visualisation
-- Performance Reporting
-- Business Requirements
-- Problem Solving 
+**Business analysis:** translating business requirements into measurable KPIs, analysing performance at multiple organisational levels and designing decision-support workflows.
