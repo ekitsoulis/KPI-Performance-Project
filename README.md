@@ -136,7 +136,9 @@ The report consists of five pages, each designed to address different reporting 
 
 The first page outlines the purpose of the report, its ownership, the business objectives and the definitions of the KPIs. It serves as a reference for those using the report, so that the metrics can be interpreted consistently.
 
-<!-- Insert updated Summary & Glossary screenshot. Previous screenshot: https://github.com/user-attachments/assets/8220e209-44a1-4de1-b399-8a77e366b9aa -->
+![Illustrative Summary and Glossary](screenshots/summary-glossary.webp.png)
+
+*Illustrative presentation of the Power BI reporting solution.*
 
 ### 2. Contact Centre Operations
 
@@ -151,19 +153,25 @@ This page provides an overview of contact centre performance over time. By exami
 
 Using the agent selector and time filters, managers can assess an individual agent’s monthly connections, conversion rate, service performance and call-handling metrics. This can help identify areas where additional coaching may be beneficial, as well as recognise strong performance.
 
-<!-- Insert updated Agent Operations screenshot. Previous screenshot: https://github.com/user-attachments/assets/0507c550-8803-450b-90b1-035a95ac73ba -->
+*Illustrative presentation of the Power BI reporting solution.*
+
+*Illustrative presentation of the Power BI reporting solution.*
 
 ### 4. Team Operations
 
 Team leaders can select a team and compare the performance of its agents in terms of sales, call activity and operational metrics. Whilst team averages provide an overview of performance, examining individual results allows managers to identify differences that may otherwise go unnoticed.
 
-<!-- Insert updated Team Operations screenshot. Previous screenshot: https://github.com/user-attachments/assets/904a10ae-610d-4304-9fc8-8854a25ccd12 -->
+![Illustrative team operations performance dashboard](screenshots/team-performance.webp.png)
+
+*Illustrative presentation of the Power BI reporting solution.*
 
 ### 5. Cross-Team Performance
 
 This page allows senior managers to compare teams in terms of connections, conversion rate, average handling time and service level, identify differences in performance and determine where further investigation should be prioritised.
 
-<!-- Insert updated Cross-Team Performance screenshot. Previous screenshot: https://github.com/user-attachments/assets/daecb984-e8fd-49a3-85cf-5475db19a28f -->
+![Illustrative cross team performance dashboard](screenshots/cross=team.webp.png)
+
+*Illustrative presentation of the Power BI reporting solution.*
 
 ## Analytical workflow and decision support
 
