@@ -2,7 +2,7 @@
 
 **A business intelligence project using SQL Server, Power BI and DAX to monitor contact centre operations, sales performance and service quality.**
 
-![Energy Plus – Contact Centre KPI and Performance Analysis](images/project-cover.webp)
+![Energy Plus – Contact Centre KPI and Performance Analysis](images/project-cover.webp.png)
 
 ## Project overview
 
