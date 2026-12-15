@@ -151,7 +151,7 @@ The first page outlines the purpose of the report, its ownership, the business o
 
 This page provides an overview of contact centre performance over time. By examining monthly connections, service level, call volumes, abandonment and call-handling metrics, managers can assess whether targets are being met and identify periods that require further investigation.
 
-![Illustrative contact centre performance dashboard](images/dashboard-preview.webp.png)
+![Illustrative contact centre performance dashboard](images/contact-center.webp)
 
 *Illustrative presentation of the Power BI reporting solution.*
 
