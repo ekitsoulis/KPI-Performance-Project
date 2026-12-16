@@ -11,7 +11,6 @@
 - [Dynamic visual behaviour](#7-dynamic-visual-behaviour) — 5 measures
 - [SVG visualisation](#8-svg-visualisation) — 1 measure
 - [Report metadata](#9-report-metadata) — 6 measures
-- [Implementation notes](#10-implementation-notes)
 
 ## KPI reference
 
